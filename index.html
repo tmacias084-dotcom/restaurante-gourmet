@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante Gourmet</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+        <h1>🍽 Restaurante Gourmet</h1>
+
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#menu">Menú</a></li>
+                <li><a href="#carrito">Mi Pedido</a></li>
+                <li><a href="#mesas">Mesas</a></li>
+                <li><a href="#reservacion">Reservación</a></li>
+                <li><a href="#pago">Pago</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- INICIO -->
+    <section id="inicio">
+        <div class="inicio-contenido">
+            <h2>Bienvenido a Restaurante Gourmet</h2>
+            <p>
+                Reserva tu mesa, realiza tu pedido y paga
+                directamente desde nuestra página.
+            </p>
+        </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu">
+
+        <h2>🍔 Menú de Comida</h2>
+
+        <div class="menu-item">
+            <h3>Hamburguesa Clásica</h3>
+            <p>Carne de res, queso, lechuga y tomate.</p>
+            <p class="precio">$120 MXN</p>
+            <button onclick="agregar('Hamburguesa Clásica',120)">
+                Agregar al pedido
+            </button>
+        </div>
+
+        <div class="menu-item">
+            <h3>Pizza Pepperoni</h3>
+            <p>Pizza mediana con pepperoni y queso.</p>
+            <p class="precio">$180 MXN</p>
+            <button onclick="agregar('Pizza Pepperoni',180)">
+                Agregar al pedido
+            </button>
+        </div>
+
+        <div class="menu-item">
+            <h3>Tacos al Pastor</h3>
+            <p>Orden de 5 tacos.</p>
+            <p class="precio">$90 MXN</p>
+            <button onclick="agregar('Tacos al Pastor',90)">
+                Agregar al pedido
+            </button>
+        </div>
+
+        <div class="menu-item">
+            <h3>Arrachera Especial</h3>
+            <p>Con papas y ensalada.</p>
+            <p class="precio">$250 MXN</p>
+            <button onclick="agregar('Arrachera Especial',250)">
+                Agregar al pedido
+            </button>
+        </div>
+
+        <div class="menu-item">
+            <h3>Alitas BBQ</h3>
+            <p>10 piezas con salsa BBQ.</p>
+            <p class="precio">$140 MXN</p>
+            <button onclick="agregar('Alitas BBQ',140)">
+                Agregar al pedido
+            </button>
+        </div>
+
+        <div class="menu-item">
+            <h3>Burrito Especial</h3>
+            <p>Carne, arroz, frijoles y queso.</p>
+            <p class="precio">$130 MXN</p>
+            <button onclick="agregar('Burrito Especial',130)">
+                Agregar al pedido
+            </button>
+        </div>
+
+        <div class="menu-item">
+            <h3>Pasta Alfredo</h3>
+            <p>Pasta cremosa con pollo.</p>
+            <p class="precio">$170 MXN</p>
+            <button onclick="agregar('Pasta Alfredo',170)">
+                Agregar al pedido
+            </button>
+        </div>
+
+        <div class="menu-item">
+            <h3>Ensalada César</h3>
+            <p>Lechuga, pollo y queso parmesano.</p>
+            <p class="precio">$110 MXN</p>
+            <button onclick="agregar('Ensalada César',110)">
+                Agregar al pedido
+            </button>
+        </div>
+
+        <div class="menu-item">
+            <h3>Refresco</h3>
+            <p>Coca-Cola, Sprite o Fanta.</p>
+            <p class="precio">$35 MXN</p>
+            <button onclick="agregar('Refresco',35)">
+                Agregar al pedido
+            </button>
+        </div>
+
+        <div class="menu-item">
+            <h3>Café Americano</h3>
+            <p>Café recién preparado.</p>
+            <p class="precio">$40 MXN</p>
+            <button onclick="agregar('Café Americano',40)">
+                Agregar al pedido
+            </button>
+        </div>
+
+        <div class="menu-item">
+            <h3>Pastel de Chocolate</h3>
+            <p>Rebanada artesanal.</p>
+            <p class="precio">$80 MXN</p>
+            <button onclick="agregar('Pastel de Chocolate',80)">
+                Agregar al pedido
+            </button>
+        </div>
+
+        <div class="menu-item">
+            <h3>Helado</h3>
+            <p>Vainilla, chocolate o fresa.</p>
+            <p class="precio">$60 MXN</p>
+            <button onclick="agregar('Helado',60)">
+                Agregar al pedido
+            </button>
+        </div>
+
+    </section>
+
+    <!-- CARRITO -->
+    <section id="carrito">
+
+        <h2>🛒 Mi Pedido</h2>
+
+        <ul id="listaPedido"></ul>
+
+        <h3 id="totalPedido">
+            Total: $0 MXN
+        </h3>
+
+    </section>
+
+    <!-- MESAS -->
+    <section id="mesas">
+
+        <h2>🪑 Mesas Disponibles</h2>
+
+        <h3 id="contadorMesas">
+            Mesas disponibles: 12
+        </h3>
+
+        <div class="mesas-grid">
+
+            <div class="mesa disponible" onclick="cambiarMesa(this)">Mesa 1</div>
+            <div class="mesa disponible" onclick="cambiarMesa(this)">Mesa 2</div>
+            <div class="mesa disponible" onclick="cambiarMesa(this)">Mesa 3</div>
+            <div class="mesa disponible" onclick="cambiarMesa(this)">Mesa 4</div>
+            <div class="mesa disponible" onclick="cambiarMesa(this)">Mesa 5</div>
+            <div class="mesa disponible" onclick="cambiarMesa(this)">Mesa 6</div>
+            <div class="mesa disponible" onclick="cambiarMesa(this)">Mesa 7</div>
+            <div class="mesa disponible" onclick="cambiarMesa(this)">Mesa 8</div>
+            <div class="mesa disponible" onclick="cambiarMesa(this)">Mesa 9</div>
+            <div class="mesa disponible" onclick="cambiarMesa(this)">Mesa 10</div>
+            <div class="mesa disponible" onclick="cambiarMesa(this)">Mesa 11</div>
+            <div class="mesa disponible" onclick="cambiarMesa(this)">Mesa 12</div>
+
+        </div>
+
+    </section>
+
+    <!-- RESERVACION -->
+    <section id="reservacion">
+
+        <h2>📅 Reservar Mesa</h2>
+
+        <input
+            type="text"
+            id="nombreCliente"
+            placeholder="Nombre del cliente"
+        >
+
+        <input
+            type="time"
+            id="horaReserva"
+        >
+
+        <button onclick="reservarMesa()">
+            Reservar
+        </button>
+
+        <p id="mensajeReserva"></p>
+
+    </section>
+
+    <!-- PAGO -->
+    <section id="pago">
+
+        <h2>💳 Pago</h2>
+
+        <input
+            type="text"
+            id="nombrePago"
+            placeholder="Nombre completo"
+        >
+
+        <input
+            type="text"
+            id="tarjeta"
+            placeholder="Número de tarjeta"
+        >
+
+        <button onclick="pagar()">
+            Realizar Pago
+        </button>
+
+    </section>
+
+    <!-- TICKET -->
+    <section id="ticket">
+
+        <h2>🧾 Ticket de Compra</h2>
+
+        <pre id="ticketContenido">
+Aún no hay compras realizadas.
+        </pre>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            © 2026 Restaurante Gourmet |
+            Reservaciones y pedidos en línea
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
